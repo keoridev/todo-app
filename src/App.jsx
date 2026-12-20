@@ -1,4 +1,5 @@
 import { useState } from "react";
+import TodoForm from "./components/todo-form/todo-form";
 import "./App.css";
 
 function App() {
@@ -36,6 +37,7 @@ function App() {
       <p className="stats">
         Выполнено: {doneCount} из {todos.length}
       </p>
+      <TodoForm onAdd={addTodo} />
     </div>
   );
 }
