@@ -1,5 +1,6 @@
 import { useState } from "react";
 import TodoForm from "./components/todo-form/todo-form";
+import TodoList from "./components/todo-list/todo-list";
 import "./App.css";
 
 function App() {
@@ -19,22 +20,29 @@ function App() {
 
   const toggleTodo = (id) => {
     setTodos(
-      todos.map((todo) => {
-        todo.id === id ? { ...todo, done: !todo.done } : todo;
-      }),
+      todos.map((todo) =>
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo,
+      ),
     );
   };
 
+  const deleteTodo = (id) => {
+    setTodos(todos.filter((todo) => todo.id !== id));
+  };
 
-  const doneCount = todos.filter((t) => t.done).length;
+  const doneCount = todos.filter((t) => t.completed).length;
+  const totalCount = todos.length;
 
   return (
     <div className="app">
       <h1>Список дел</h1>
-      <p className="stats">
-        Выполнено: {doneCount} из {todos.length}
-      </p>
       <TodoForm onAdd={addTodo} />
+
+      <p className="stats">
+        Выполнено: {doneCount} из {totalCount}
+      </p>
+
+      <TodoList todos={todos} onToggle={toggleTodo} onDelete={deleteTodo} />
     </div>
   );
 }
